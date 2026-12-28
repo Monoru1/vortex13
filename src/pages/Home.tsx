@@ -1,206 +1,60 @@
-import { motion } from "framer-motion";
-import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { useRef, useState } from "react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Seo } from "@/components/seo/Seo";
-import { EASE } from "@/lib/utils";
 import heroImage from "@/assets/hero-mercedes-300-sl-gullwing.jpg";
 import chapterImage from "@/assets/chapter-mercedes-300-sl-interior.jpg";
 
 export default function Home() {
-  return (
-    <>
-      <Seo
-        title="Accueil"
-        description="VORTEX Automotive Museum, Paris — motos, voitures et archives mécaniques dans une expérience de musée vivant."
-      />
-
-      <MuseumHero />
-      <TransitionBeat />
-      <FirstChapter />
-    </>
-  );
-}
-
-function MuseumHero() {
-  return (
-    <header className="relative isolate overflow-hidden bg-[#09090b] text-white">
-      <div className="absolute inset-0">
-        <img
-          src={heroImage}
-          alt="Voiture en exposition dans une salle sombre"
-          className="h-full w-full scale-[1.08] object-cover object-center opacity-80 grayscale-[0.12] contrast-[1.15]"
-        />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_64%_30%,rgba(255,255,255,0.18),transparent_16%),linear-gradient(90deg,rgba(9,9,11,0.82)_0%,rgba(9,9,11,0.38)_40%,rgba(9,9,11,0.9)_100%)]" />
-      </div>
-
-      <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#09090b] via-[#09090b]/72 to-transparent" />
-
-      <div className="shell relative z-10 flex min-h-[100svh] items-end pb-14 pt-28 md:pb-16 md:pt-32">
-        <div className="w-full max-w-2xl">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: EASE }}
-            className="font-mono text-[9px] uppercase tracking-[0.28em] text-white/70"
-          >
-            1955 — Mercedes 300 SL Gullwing
-          </motion.p>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.08, ease: EASE }}
-            className="mt-4 max-w-xl text-[clamp(2.7rem,7vw,5.4rem)] font-black uppercase leading-[0.9] tracking-[-0.08em] text-white"
-          >
-            La légende
-            <span className="block text-white/80">en silence.</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.18, ease: EASE }}
-            className="mt-5 max-w-md text-sm leading-relaxed text-white/72 md:text-base"
-          >
-            Une galerie de mémoire où chaque voiture garde le poids de son époque, de sa lumière et de son bruit.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: EASE }}
-            className="mt-8 flex flex-wrap items-center gap-4"
-          >
-            <Link
-              to="/collections"
-              className="inline-flex items-center gap-2 border border-white/20 bg-white/5 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.24em] text-white/85 backdrop-blur-sm transition-colors hover:border-white/35 hover:bg-white/10"
-            >
-              Découvrir la collection
-            </Link>
-            <Link
-              to="/histoire"
-              className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-white/65 transition-colors hover:text-white"
-            >
-              Notre histoire <ArrowRight size={14} />
-            </Link>
-          </motion.div>
+  const hero = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: hero, offset: ["start start", "end start"] });
+  const imageY = useTransform(scrollYProgress, [0,1], ["0%","18%"]);
+  const titleY = useTransform(scrollYProgress, [0,1], ["0%","-14%"]);
+  const [detail, setDetail] = useState(false);
+  return <>
+    <Seo title="Rebirth — Le mouvement en héritage" description="VORTEX, une expérience de musée automobile digital." />
+    <section ref={hero} className="relative isolate min-h-[100svh] overflow-hidden bg-[#101111] text-[#eeeae2]">
+      <motion.div style={{ y: reduce ? 0 : imageY }} className="absolute inset-0">
+        <img src={heroImage} alt="Mercedes 300 SL Gullwing, exposée dans une galerie sombre" className="h-full w-full object-cover object-[62%_center]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#101111] via-[#101111]/20 to-[#101111]/45"/>
+      </motion.div>
+      <motion.div style={{ y: reduce ? 0 : titleY }} className="shell relative z-10 flex min-h-[100svh] flex-col justify-end pb-16 pt-28">
+        <p className="font-mono text-[11px] uppercase tracking-[.25em] text-[#d9c4a0]">Vortex / Automotive Museum</p>
+        <motion.h1 initial={reduce ? false : {opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{duration:.85}} className="mt-4 max-w-5xl text-[clamp(3.2rem,10vw,11rem)] font-black uppercase leading-[.78] tracking-[-.09em]">Le mouvement<br/><span className="font-light italic text-[#d9c4a0]">en héritage.</span></motion.h1>
+        <div className="mt-10 flex flex-wrap items-end justify-between gap-6 border-t border-white/25 pt-6">
+          <p className="max-w-md text-sm leading-7 text-white/85">Traversez les époques à travers les formes, les matériaux et les machines qui ont redéfini la route.</p>
+          <a href="#archives" className="flex items-center gap-3 border border-white/40 px-5 py-4 font-mono text-xs uppercase tracking-widest hover:bg-white hover:text-black">Entrer au musée <ArrowDownRight size={17}/></a>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.38, ease: EASE }}
-          className="ml-auto hidden w-full max-w-[12rem] self-end pb-8 md:block"
-        >
-          <div className="space-y-4 border-l border-white/10 pl-6">
-            {[
-              ["Collection", "68 véhicules"],
-              ["1954", "300 SL"],
-              ["Paris", "Halle 02"],
-            ].map(([label, value]) => (
-              <div key={label}>
-                <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/45">{label}</p>
-                <p className="mt-2 text-xl font-black tracking-[-0.05em] text-white">{value}</p>
-              </div>
-            ))}
+      </motion.div>
+    </section>
+    <section id="archives" className="bg-[#eae5da] py-20 text-[#191b19] md:py-32">
+      <div className="shell">
+        <p className="font-mono text-[10px] uppercase tracking-[.25em]">Archives / Le geste mécanique</p>
+        <h2 className="mt-5 max-w-5xl text-[clamp(2.8rem,8vw,8rem)] font-black uppercase leading-[.83] tracking-[-.075em]">Une machine.<br/>Une époque.</h2>
+        <div className="mt-12 grid gap-8 lg:grid-cols-[1.4fr_.6fr] lg:items-end">
+          <div className="relative overflow-hidden bg-[#161616]">
+            <motion.img src={chapterImage} alt="Détail de l'habitacle de la Mercedes 300 SL" animate={{scale:detail&&!reduce?1.12:1}} transition={{duration:.7}} className="aspect-[6/4] w-full object-cover"/>
           </div>
-        </motion.div>
-      </div>
-
-      <div className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 text-white/60">
-        <ArrowDown size={16} className="mx-auto" />
-      </div>
-    </header>
-  );
-}
-
-function TransitionBeat() {
-  return (
-    <section className="border-t border-white/10 bg-[#0d0d0f] py-20 text-white md:py-28">
-      <div className="shell grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/45">Le musée</p>
-          <h2 className="mt-5 max-w-xl text-4xl font-black uppercase leading-none tracking-[-0.06em] md:text-6xl">
-            Chaque voiture porte son propre siècle.
-          </h2>
-        </div>
-
-        <div className="rounded-[30px] border border-white/10 bg-white/[0.03] p-6 md:p-8">
-          <p className="text-base leading-relaxed text-white/72">
-            Une voiture historique ne se décrit pas : elle se lit dans le dessin, le silence, le métal et la vitesse qu’elle a laissée dans la mémoire.
-          </p>
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest">Mercedes-Benz / 300 SL</p>
+            <h3 className="mt-4 text-4xl font-black tracking-[-.06em]">La forme du désir.</h3>
+            <p className="mt-5 leading-7">Une architecture de compétition devenue une silhouette reconnaissable. Observez les détails de l'habitacle, puis poursuivez la visite dans les collections.</p>
+            <button type="button" aria-pressed={detail} onClick={()=>setDetail(v=>!v)} className="mt-6 border border-black/40 px-5 py-3 text-xs font-bold uppercase tracking-widest">{detail?"Vue générale":"Examiner le détail"}</button>
+          </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function FirstChapter() {
-  return (
-    <section id="chapter" className="bg-[#09090b] py-24 text-white md:py-32">
-      <div className="shell grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
-        <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8, ease: EASE }}
-          className="relative overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.02]"
-        >
-          <img
-            src={chapterImage}
-            alt="Intérieur de la Mercedes-Benz 300 SL Gullwing exposée dans une galerie"
-            className="aspect-[6/4] w-full object-cover grayscale-[0.1] contrast-[1.08]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#09090b]/80 via-transparent to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 md:p-8">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/55">Objet d’archive</p>
-              <p className="mt-2 text-xl font-black tracking-[-0.05em]">Mercedes-Benz 300 SL</p>
-            </div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/45">1955</p>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8, delay: 0.08, ease: EASE }}
-          className="max-w-xl"
-        >
-          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/45">Premier chapitre</p>
-          <h3 className="mt-5 text-4xl font-black uppercase leading-[0.96] tracking-[-0.06em] text-white md:text-5xl">
-            La forme la plus pure du désir.
-          </h3>
-          <p className="mt-6 text-base leading-relaxed text-white/72">
-            La 300 SL Gullwing n’est pas seulement une voiture : elle incarne une époque où le design, la compétition et l’ingénierie se sont donnés rendez-vous dans une forme radicale.
-          </p>
-
-          <dl className="mt-8 space-y-5 border-t border-white/10 pt-6">
-            <div className="flex items-start justify-between gap-6 border-b border-white/10 pb-4">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/45">Année</dt>
-              <dd className="text-right text-sm text-white/78">1955</dd>
-            </div>
-            <div className="flex items-start justify-between gap-6 border-b border-white/10 pb-4">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/45">Modèle</dt>
-              <dd className="text-right text-sm text-white/78">300 SL Gullwing</dd>
-            </div>
-            <div className="flex items-start justify-between gap-6 pb-2">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/45">Histoire</dt>
-              <dd className="text-right text-sm text-white/78">Une icône de la course et du design</dd>
-            </div>
-          </dl>
-
-          <div className="mt-8 flex items-center gap-3">
-            <Link to="/collections" className="inline-flex items-center gap-2 border border-white/15 bg-white/5 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.28em] text-white/80 transition-colors hover:border-white/30 hover:text-white">
-              Explorer les archives
-            </Link>
-            <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.28em] text-white/45">
-              <MapPin size={12} /> Paris
-            </span>
-          </div>
-        </motion.div>
+    <section className="bg-[#101111] py-24 text-[#eeeae2]">
+      <div className="shell">
+        <p className="font-mono text-[10px] uppercase tracking-[.25em] text-[#d9c4a0]">Poursuivre la visite</p>
+        <h2 className="mt-4 text-[clamp(3rem,8vw,8rem)] font-black uppercase leading-none tracking-[-.08em]">Quatre horizons.</h2>
+        <div className="mt-10 grid gap-0 border-t border-white/25">
+          {["Classiques","Supercars","Hypercars","Concept Cars"].map((name,i)=><Link key={name} to="/collections" className="group flex items-center justify-between gap-4 border-b border-white/25 py-6 hover:text-[#d9c4a0]"><span className="font-mono text-xs text-white/50">0{i+1}</span><span className="flex-1 text-[clamp(1.7rem,4vw,4rem)] font-bold tracking-[-.055em]">{name}</span><ArrowUpRight size={24}/></Link>)}
+        </div>
+        <Link to="/histoire" className="mt-10 inline-flex items-center gap-3 border border-white/30 px-5 py-4 font-mono text-xs uppercase tracking-widest">Lire l'histoire <ArrowUpRight size={16}/></Link>
       </div>
     </section>
-  );
+  </>;
 }
