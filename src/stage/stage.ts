@@ -3,6 +3,7 @@ import { FRAG, VERT } from "./shader";
 import { ENV, type Env } from "./env";
 
 type Geo = Record<string, { w: number; h: number; g: number[]; t: number[]; f: number }>;
+export const picture = (slug: string, part = "") => `/voitures/${slug}${part}.webp?${__CARS__}`;
 export const GEO = geo as Geo;
 /** What the wall says behind a car, and how the car stands in the frame. */
 export interface View { slug: string; name: string; zoom?: { x: number; y: number; k: number }; night?: number; x?: number; y?: number; w?: number; wall?: boolean; speed?: number }
@@ -75,8 +76,8 @@ export class Stage {
     });
   }
   load(slug: string): Promise<Car> {
-    let c = this.cars.get(slug); if (c) return c; const b = `/voitures/${slug}`;
-    c = Promise.all([this.image(this.small ? `${b}-m.webp` : `${b}.webp`), this.image(`${b}-n.webp`), this.image(`${b}-s.webp`)]).then(([T, N, S]) => { const car = { slug, T, N, S, W: this.small ? 1080 : 1920, used: performance.now() }; this.ready.set(slug, car); this.trim(); this.wake(); return car; });
+    let c = this.cars.get(slug); if (c) return c;
+    c = Promise.all([this.image(picture(slug, this.small ? "-m" : "")), this.image(picture(slug, "-n")), this.image(picture(slug, "-s"))]).then(([T, N, S]) => { const car = { slug, T, N, S, W: this.small ? 1080 : 1920, used: performance.now() }; this.ready.set(slug, car); this.trim(); this.wake(); return car; });
     c.catch(() => this.cars.delete(slug)); this.cars.set(slug, c); return c;
   }
   /** Never keeps more than six cars in video memory. */

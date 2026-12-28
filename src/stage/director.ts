@@ -1,5 +1,5 @@
 /* The only door to the stage. Without WebGL it drives two plain pictures instead: same frames, same crossings, no relit bodywork. */
-import { Stage, layout, type View } from "./stage";
+import { Stage, layout, picture, type View } from "./stage";
 import { accent, ENV } from "./env";
 
 type Listener = () => void;
@@ -28,7 +28,7 @@ class Director {
     if (!this.host) return; const W = this.host.clientWidth, H = this.host.clientHeight; if (!W) return;
     [this.a, this.b].forEach((v, i) => {
       const d = this.layers[i]; d.hidden = !v || (i === 1 && !this.p); if (!v || d.hidden) return; const E = ENV[v.slug], L = layout(v.slug, v.name, W, H, v), [t, im] = d.children as unknown as [HTMLElement, HTMLImageElement], k = v.zoom?.k ?? 1;
-      d.style.background = v.night ? "linear-gradient(#070605,#1c1815 55%,#0b0a09 75%)" : `linear-gradient(${E.wall},${E.horizon} 58%,${E.floor} 74%)`; const src = `/voitures/${v.slug}${Math.min(W, H) < 600 ? "-m" : ""}.webp`; if (im.getAttribute("src") !== src) im.src = src;
+      d.style.background = v.night ? "linear-gradient(#070605,#1c1815 55%,#0b0a09 75%)" : `linear-gradient(${E.wall},${E.horizon} 58%,${E.floor} 74%)`; const src = picture(v.slug, Math.min(W, H) < 600 ? "-m" : ""); if (im.getAttribute("src") !== src) im.src = src;
       im.width = Math.round(L.width); im.height = Math.round(L.height); im.style.cssText = `left:${L.left}px;top:${L.top}px;width:${L.width}px;height:${L.height}px;transform-origin:${(v.zoom?.x ?? 0.5) * 100}% ${(v.zoom?.y ?? 0.5) * 100}%;transform:${k > 1 ? `translate(${W / 2 - L.left - L.width * v.zoom!.x}px,${H * 0.45 - L.top - L.height * v.zoom!.y}px) ` : ""}scale(${k});filter:${v.night ? "brightness(.5)" : "none"}`;
       t.textContent = v.wall === false ? "" : L.name.lines.join("\n"); t.style.cssText = `font-size:${L.name.size}px;top:${L.name.y}px;color:${v.night ? "#6d6254" : E.ink}`;
       if (i) { const [x, y] = Stage.edge(this.p, W, H); d.style.clipPath = `polygon(${x}px 0,100% 0,100% 100%,${y}px 100%)`; }
