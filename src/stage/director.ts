@@ -15,8 +15,7 @@ class Director {
     document.addEventListener("visibilitychange", () => this.rest()); addEventListener("pointermove", (e) => { if (e.pointerType !== "touch" && !this.held) { const x = e.clientX / innerWidth; this.light(x); this.stage?.tilt(x * 2 - 1, (e.clientY / innerHeight) * 2 - 1); } }, { passive: true });
     if (new URLSearchParams(location.search).get("rendu") === "simple") { host.dataset.rendu = "simple"; return; }
     const start = async () => {
-      if (!Stage.supported()) { host.dataset.rendu = "simple"; return; }
-      try { await document.fonts.load('40px "Dela Gothic One"'); const c = document.createElement("canvas"); c.setAttribute("aria-hidden", "true"); host.append(c); this.stage = new Stage(c, this.calm); this.stage.onfirst = () => { c.classList.add("on"); host.dataset.rendu = "lumiere"; }; fit(); this.stage.aimLight(this.lx); if (this.a) { if (this.b) this.stage.blend(this.a, this.b, this.p); else void this.stage.show(this.a, false).catch(() => undefined); } this.rest(); }
+      try { await document.fonts.load('40px "Dela Gothic One"'); const c = document.createElement("canvas"); c.setAttribute("aria-hidden", "true"); host.append(c); this.stage = new Stage(c, this.calm); this.stage.onfail = (why) => { console.warn("Rendu simple :", why); this.stage = null; host.dataset.rendu = "simple"; this.plain(); }; this.stage.onfirst = () => { c.classList.add("on"); host.dataset.rendu = "lumiere"; }; fit(); this.stage.aimLight(this.lx); if (this.a) { if (this.b) this.stage.blend(this.a, this.b, this.p); else void this.stage.show(this.a, false).catch(() => undefined); } this.rest(); }
       catch (e) { console.warn("Rendu simple :", e); this.stage = null; host.dataset.rendu = "simple"; }
     };
     // the plain picture paints first; the light comes right after

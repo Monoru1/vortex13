@@ -3,9 +3,9 @@
 const SIDE = (k: string) => `
 uniform sampler2D T${k},N${k},S${k},W${k};uniform vec4 B${k},Y${k};uniform float G${k}[17];uniform vec3 E${k}[4];uniform vec4 P${k};uniform vec4 V${k};
 float hull${k}(float x){float f=clamp(x,0.,1.)*16.;int i=int(min(f,15.));return mix(G${k}[i],G${k}[i+1],f-float(i));}
-vec3 rel${k}(vec2 q,float l){float y=clamp(q.y,.006,.994)/3.;return vec3(textureLod(N${k},vec2(q.x,y),l).r,textureLod(N${k},vec2(q.x,y+1./3.),l).r,textureLod(N${k},vec2(q.x,y+2./3.),l).r);}
+vec4 rel${k}(vec2 q,float l){float y=clamp(q.y,.008,.992)*.25;return vec4(textureLod(N${k},vec2(q.x,y),l).r,textureLod(N${k},vec2(q.x,y+.25),l).r,textureLod(N${k},vec2(q.x,y+.5),l).r,textureLod(N${k},vec2(q.x,y+.75),l).r);}
 vec3 lit${k}(vec2 q,vec4 t){
-  vec3 m=rel${k}(q,max(0.,P${k}.w-1.3));vec2 a=m.rg*2.-1.;vec3 n=normalize(vec3(a,sqrt(max(.02,1.-dot(a,a)))));
+  vec4 m=rel${k}(q,max(0.,P${k}.w-1.3));vec2 a=m.rg*2.-1.;vec3 n=normalize(vec3(a,sqrt(max(.02,1.-dot(a,a)))));
   vec3 al=pow(t.rgb,vec3(2.2));float L=dot(al,vec3(.3,.59,.11));float bright=P${k}.x;
   vec3 flat_=al/(.42+1.25*L);
   float asp=B${k}.w/B${k}.z;vec3 p=vec3((q.x-.5)*2.,(.5-q.y)*2.*asp,(m.z-.5)*.5);
@@ -16,7 +16,7 @@ vec3 lit${k}(vec2 q,vec4 t){
   float w=.085+.05*(1.-n.z);float st=exp(-pow(d/w,2.))+.22*exp(-pow(d/(w*4.5),2.));st*=len*smoothstep(-.05,.35,r.z);
   // two weaker neighbours, so the bodywork always has something to draw with
   float d2=abs(abs(d)-1.05);st+=.3*exp(-pow(d2/(w*1.4),2.))*len;
-  float paint=smoothstep(.015,.13,L)*.75+.25;float f=.06+.94*pow(1.-n.z,4.);
+  float paint=(smoothstep(.015,.13,L)*.7+.3)*m.w;float f=.06+.94*pow(1.-n.z,4.);
   vec3 to=vec3((x0-p.x)*c*c,.35-p.y+.45,1.15-p.z);float dif=max(0.,dot(n,normalize(to)))/(1.+.55*dot(to,to));
   float up=.5+.5*n.y;
   float amb=P${k}.z*1.+(1.-P${k}.z)*exp(-abs(p.x-x0)*1.9)*uL.z;vec3 room=mix(flat_*(.03+.2*up*up),al*(.62+.52*up),bright);room*=amb;room*=mix(vec3(1.),E${k}[1]*1.15+.12,.34*(1.-bright));

@@ -1,57 +1,27 @@
-# VORTEX Automotive Museum
+# VORTEX, la légende en silence
 
-Site vitrine premium d'un musée automobile fictif. React 18 · Vite 7 · TypeScript strict · Tailwind CSS · Framer Motion · React Router 7 · OGL · Playwright · ESLint 9.
+Un musée imaginaire : vingt voitures réelles, quatre salles, un seul tube de lumière.
 
-## Démarrage
+Le tube vient des studios de dessin automobile, où l'on juge une carrosserie à la façon dont elle déforme de longs reflets. Ici il éclaire les voitures, coupe les salles les unes des autres, sépare deux voitures que l'on compare et sert de curseur au temps.
 
 ```bash
-npm install
+npm ci
 npm run dev        # http://localhost:5173
-npm run build      # type-check (tsc -b) + build production dans dist/
-npm run preview    # sert le build de production en local
-npm run lint       # ESLint 9 (flat config) — 0 erreur, 0 avertissement
-npm run test:e2e   # desktop, mobile, reduced-motion et axe-core
-npm run audit:visual # captures complètes + erreurs console/réseau
+npm run build
+npm run lint
+npm run test:e2e   # CHROME=/chemin/vers/chrome pour utiliser un navigateur installé
 ```
 
-## Structure
+| Dossier | Rôle |
+| --- | --- |
+| `src/stage` | Le moteur de lumière (WebGL2, sans bibliothèque), les couleurs de salle, le relais sans WebGL |
+| `src/data` | Les voitures, les visites, les crédits. `null` = pas de mesure fiable trouvée |
+| `src/ui`, `src/pages` | L'interface (React 18, React Router) |
+| `public/voitures` | Pour chaque voiture : la photographie détourée, son relief estimé, son ombre |
+| `public/prototypes` | Les trois directions écartées, consultables |
+| `outils` | La chaîne qui prépare les photographies et relève les licences (Python) |
+| `docs` | Direction artistique, médias et licences, sources, validation, journal |
 
-```
-src/
-  components/
-    fx/         Preloader (1 fois par session), curseur personnalisé
-    layout/     Navbar intelligente, Footer, Layout (transitions + ancres)
-    seo/        Métadonnées par page
-    ui/         Reveal, SectionHeading, Counter, ButtonLink, CarImage, TiltCard
-  data/         vehicles.ts (20 fiches), museum.ts (expos, agenda, FAQ, horaires…)
-  lib/          hooks (scroll, thème, reduced-motion, lock body), utils
-  pages/        Home, Collections, VehicleDetail, Exhibitions, Gallery, History, Contact, NotFound
-public/
-  _headers      CSP + en-têtes de sécurité (Netlify)
-  _redirects    Fallback SPA
-```
+Ce ne sont pas des modèles 3D : ce sont des photographies rééclairées. Le détail est dans `docs/DIRECTION-ARTISTIQUE.md`.
 
-## Images & vidéo
-
-Les visuels sont des **placeholders éditoriaux Unsplash** (URLs vérifiées), à remplacer
-par la photothèque du client : éditer `img()` et les identifiants dans `src/data/`.
-Le composant `CarImage` affiche une scène de lumière CSS si une image échoue.
-
-Héro vidéo optionnel : déposer `public/hero.mp4` (H.264, ≤ 8 Mo conseillé, muet).
-Sans fichier, le poster image en parallaxe prend le relais — jamais d'écran vide.
-
-## Déploiement (Netlify)
-
-Build command `npm run build`, publish directory `dist`. Les fichiers `_headers`
-(CSP, HSTS, X-Frame-Options, Permissions-Policy) et `_redirects` sont copiés
-automatiquement depuis `public/`.
-
-## Accessibilité & mouvement
-
-Lien d'évitement, focus visibles, dialogues piégés au clavier, `prefers-reduced-motion`
-respecté globalement (CSS) et localement (Framer Motion). Thème sombre par défaut,
-thème clair « galerie blanche » persistant.
-
----
-
-Site fictif de démonstration — aucune billetterie réelle, aucune donnée transmise.
+La branche `rebirth/v2` est une recette protégée. Le site historique et `main` ne sont pas modifiés.

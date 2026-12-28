@@ -3,17 +3,17 @@ export interface Env { wall: string; horizon: string; floor: string; ink: string
 const e = (wall: string, horizon: string, floor: string, ink: string, text: string, bright: number, gloss: number): Env => ({ wall, horizon, floor, ink, text, bright, gloss });
 export const ENV: Record<string, Env> = {
   // I — tanned hides, varnish, pit-lane paint
-  "mercedes-300-sl": e("#b8420f", "#e2701c", "#a83a0c", "#ffd9a6", "#fff3e2", 0.42, 0.3),
+  "mercedes-300-sl": e("#b8420f", "#cf5c14", "#a83a0c", "#ffd9a6", "#fff3e2", 0.42, 0.3),
   "jaguar-e-type": e("#0e3b2e", "#1c5f49", "#0c3327", "#d8c79a", "#f6efd9", 0.4, 0.3),
   "ferrari-250-gto": e("#e2b667", "#f0cf8c", "#d3a24f", "#8f1512", "#2b0d08", 0.8, 0.22),
-  "ford-gt40": e("#d5501a", "#ee7a2e", "#bb4011", "#12233b", "#fff4e6", 0.55, 0.3),
+  "ford-gt40": e("#c4450f", "#dd6420", "#b04110", "#081226", "#fff4e6", 0.55, 0.3),
   "porsche-911-carrera-rs": e("#3a1420", "#6a2434", "#2d0f19", "#f2c21a", "#fdeee0", 0.42, 0.34),
   // II — bedroom posters, one ink at a time
   "lamborghini-miura-sv": e("#0b4a4f", "#14767a", "#093c41", "#e9c65a", "#f3f0dc", 0.42, 0.34),
   "lamborghini-countach": e("#c4143a", "#ea2f50", "#a80f30", "#ffe21f", "#fff6df", 0.6, 0.3),
   "porsche-959": e("#1738b4", "#2f5ae6", "#122c93", "#f3f1ea", "#f5f6ff", 0.5, 0.32),
   "ferrari-f40": e("#8d0a0d", "#c4151a", "#70070a", "#ff5a45", "#ffe9e1", 0.45, 0.4),
-  "mclaren-f1": e("#e85a0c", "#ff8a2b", "#cf4b06", "#2a1206", "#241006", 0.62, 0.26),
+  "mclaren-f1": e("#e85a0c", "#ff8a2b", "#de5c12", "#2a1206", "#241006", 0.62, 0.26),
   // III — the wind tunnel: pale walls, a car, nothing else
   "bugatti-veyron": e("#c3d3e0", "#eaf1f5", "#d2dee6", "#1557c2", "#0c1a2c", 0.92, 0.24),
   "ferrari-laferrari": e("#e6d9cd", "#faf4ec", "#ded0c2", "#c01713", "#2b0c08", 0.86, 0.26),

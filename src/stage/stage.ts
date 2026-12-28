@@ -41,9 +41,7 @@ export class Stage {
   private light = { x: 0.8, a: 0.12, i: 1, tube: 0.4 }; private aim = { x: 0.8, a: 0.12, i: 1, tube: 0.4 }; private lean = { x: 0, y: 0, tx: 0, ty: 0 };
   private W = 0; private H = 0; private dpr = 1; private raf = 0; private last = 0; private lost = false; private asleep = false; private tick = 0; private wipe: { t0: number; ms: number; done: () => void } | null = null;
   private wind = 0; private blow = 0; private t = 0; soft = false; private slow = 0; private calm: boolean; private small: boolean;
-  onfirst: (() => void) | null = null; frames = 0;
-
-  static supported() { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } }
+  onfirst: (() => void) | null = null; onfail: ((why: string) => void) | null = null; private live = false; frames = 0;
 
   constructor(canvas: HTMLCanvasElement, calm: boolean) {
     this.canvas = canvas; this.calm = calm; this.small = Math.min(innerWidth, innerHeight) < 600;
@@ -54,10 +52,14 @@ export class Stage {
   private init() {
     const gl = this.canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" }); if (!gl) return false; this.gl = gl;
     const info = gl.getExtension("WEBGL_debug_renderer_info"); const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); this.soft = /swiftshader|llvmpipe|software|basic render/i.test(name);
-    const sh = (t: number, s: string) => { const x = gl.createShader(t)!; gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x) ?? "shader"); return x; };
-    const pr = gl.createProgram()!; gl.attachShader(pr, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr) ?? "link");
-    gl.useProgram(pr); this.pr = pr; gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, "p"); const p = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
-    ["TA", "NA", "SA", "WA", "TB", "NB", "SB", "WB"].forEach((n, i) => gl.uniform1i(this.u(n), i)); return true;
+    // compiled off the main thread where the browser allows it: nothing is asked of the program before it is ready
+    const par = gl.getExtension("KHR_parallel_shader_compile") as { COMPLETION_STATUS_KHR: number } | null, sh = (t: number, src: string) => { const x = gl.createShader(t)!; gl.shaderSource(x, src); gl.compileShader(x); return x; }, V = sh(gl.VERTEX_SHADER, VERT), F = sh(gl.FRAGMENT_SHADER, FRAG), pr = gl.createProgram()!; gl.attachShader(pr, V); gl.attachShader(pr, F); gl.bindAttribLocation(pr, 0, "p"); gl.linkProgram(pr); this.live = false;
+    const done = () => {
+      if (this.lost || gl.isContextLost()) return; if (par && !gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR)) { setTimeout(done, 20); return; }
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { this.onfail?.(gl.getShaderInfoLog(F) || gl.getProgramInfoLog(pr) || "shader"); return; }
+      gl.useProgram(pr); this.pr = pr; gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      ["TA", "NA", "SA", "WA", "TB", "NB", "SB", "WB"].forEach((n, i) => gl.uniform1i(this.u(n), i)); this.live = true; this.wake();
+    }; setTimeout(done, 0); return true;
   }
   private u(n: string) { if (!this.loc.has(n)) this.loc.set(n, this.gl.getUniformLocation(this.pr, n)); return this.loc.get(n)!; }
   resize(W: number, H: number) {
@@ -105,7 +107,7 @@ export class Stage {
   tilt(x: number, y: number) { if (this.calm) return; this.lean.tx = x; this.lean.ty = y; this.wake(); }
   setCalm(v: boolean) { this.calm = v; this.wake(); }
   sleep(v: boolean) { this.asleep = v; if (!v) this.wake(); }
-  wake() { if (!this.raf && !this.lost && !this.asleep && this.W) this.raf = requestAnimationFrame(this.frame); }
+  wake() { if (this.live && !this.raf && !this.lost && !this.asleep && this.W) this.raf = requestAnimationFrame(this.frame); }
 
   private wall(v: View, box: Layout): Wall {
     const key = `${v.slug}|${v.name}|${Math.round(box.name.size)}|${this.canvas.width}`; let w = this.walls.get(key); if (w) return w; const gl = this.gl, s = box.name.size * this.dpr, L = box.name.lines;
