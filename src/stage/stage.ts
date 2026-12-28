@@ -25,7 +25,7 @@ function widthOf(t: string) { const k = widths.get(t); if (k) return k; pen ??= 
 /** Shared by the shader and by the plain image shown before (or instead of) it. */
 export function layout(slug: string, name: string, W: number, H: number, o: { x?: number; y?: number; w?: number } = {}): Layout {
   const g = GEO[slug], a = g.w / g.h, tall = H > W * 1.05;
-  const width = (o.w ?? (tall ? 1.12 : 0.66)) * (tall ? W : Math.min(W, H * 1.72));
+  const width = (o.w ?? (tall ? 1.12 : 0.66)) * (tall ? Math.min(W, H * 0.62) : Math.min(W, H * 1.72));
   const height = width / a, ground = (o.y ?? (tall ? 0.61 : 0.83)) * H;
   const left = (o.x ?? 0.5) * W - width / 2, top = ground - height * Math.max(...g.g);
   const words = name.split(" "), lines = tall && words.length > 1 && name.length > 7 ? [words.slice(0, Math.ceil(words.length / 2)).join(" "), words.slice(Math.ceil(words.length / 2)).join(" ")] : [name];
