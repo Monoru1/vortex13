@@ -45,3 +45,25 @@ Quatre tours de six pages : 4,6 puis 4,9 Mo de tas, 177 nœuds stables, jamais p
 - La Type E et la Stratos Zero viennent d'images de 1 920 px : un peu moins nettes en gros plan.
 - Six voitures n'ont pas d'enregistrement ; six extraits portent une cousine ou une variante de course, annoncée dans la page. Les quatorze sons ont été analysés automatiquement le 28 décembre (harmonicité, variation de régime, recherche de musique de fond, crêtes) et recoupés sur leur meilleure fenêtre : aucune musique, aucune saturation, aucun silence. Trois restent pauvres (Jesko 17,0, Veyron 17,3, Countach 17,8) faute de source meilleure. **Aucun son n'a été écouté par une personne** : l'analyse mesure la structure du signal, pas l'agrément. Voir docs/MEDIAS.md.
 - Certaines photographies de salon montrent des visiteurs au second plan, et des plaques.
+
+## Firefox et WebKit sur le commit e2981b5 — 28 décembre 2026, 17 h
+
+Les binaires Playwright de Firefox et WebKit avaient disparu de la machine ; ils ont été
+réinstallés (WebKit 26.6, build v2359, plus récent que celui des essais précédents) avant de
+relancer. Les quatorze scénarios ont été passés trois fois de suite sur WebKit :
+
+| Passage | Conditions | Résultat |
+| --- | --- | --- |
+| 1 | WebKit + Firefox en parallèle, 2 ouvriers | WebKit 13/14 — échec de « sans WebGL, les images prennent le relais » |
+| 2 | WebKit seul, 1 ouvrier | 12/14 — mêmes deux scénarios : « sans WebGL » et « les salles filtrent, trient et cherchent » |
+| 3 | WebKit seul, 2 ouvriers | **14/14** |
+
+Les deux scénarios concernés ont ensuite été relancés seuls, trois fois : **3/3 à chaque fois**.
+Firefox : **13 réussites, 1 ignoré** (la perte de contexte graphique ne se pilote pas sous Firefox).
+
+Lecture honnête : ce n'est pas un passage propre. Les deux scénarios sont instables sur WebKit
+sur cette machine à deux cœurs sans carte graphique, où le rendu passe par un pilote logiciel ;
+ils tiennent seuls et tiennent aussi en suite complète une fois sur trois. Rien n'indique une
+régression du code — les deux portent sur le décodage d'images et sur l'adresse, pas sur la
+scène — mais **ces deux lignes ne sont pas déclarées PASS**. À rejouer sur une machine normale
+avant la mise en production.
