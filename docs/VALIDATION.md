@@ -43,5 +43,5 @@ Quatre tours de six pages : 4,6 puis 4,9 Mo de tas, 177 nœuds stables, jamais p
 
 - Les reflets sont interprétés à partir d'une photographie, et non mesurés.
 - La Type E et la Stratos Zero viennent d'images de 1 920 px : un peu moins nettes en gros plan.
-- Six voitures n'ont pas d'enregistrement ; quatre portent celui d'une cousine, annoncé comme tel. Les sons n'ont pas été écoutés par une personne.
+- Six voitures n'ont pas d'enregistrement ; cinq portent celui d'une cousine, annoncé comme tel. Les sons n'ont pas été écoutés par une personne.
 - Certaines photographies de salon montrent des visiteurs au second plan, et des plaques.
