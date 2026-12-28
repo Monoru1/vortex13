@@ -88,18 +88,45 @@ Règle suivie : aucune voiture n'en représente une autre. Les sept photographie
 
 | Où | Fichier | Auteur | Licence |
 | --- | --- | --- | --- |
-| jaguar-e-type : Une Type D de 1956 : son aînée de course, même famille de six-cylindres. | [Jaguar D-Type Long Nose (1956).ogg](https://commons.wikimedia.org/wiki/File:Jaguar_D-Type_Long_Nose_%281956%29.ogg) | Edvvc | CC BY-SA 3.0 |
-| ferrari-250-gto : La 250 GT Breadvan de 1961 : une cousine, animée par le même V12 de 3 litres. | [Ferrari 250 GT SWB Breadvan (1961).ogg](https://commons.wikimedia.org/wiki/File:Ferrari_250_GT_SWB_Breadvan_%281961%29.ogg) | Edvvc | CC BY-SA 3.0 |
-| ford-gt40 : Une GT40 de 1965. | [Ford GT40 (1965) - engine and exhaust sound (YouTube CMkcU4WozHM).opus](https://commons.wikimedia.org/wiki/File:Ford_GT40_%281965%29_-_engine_and_exhaust_sound_%28YouTube_CMkcU4WozHM%29.opus) | Italiansupercarvideo, YouTube | CC BY 3.0 |
-| porsche-911-carrera-rs : Une 911 R de 1967 : une ancêtre de course, au six-cylindres plus petit. | [Porsche 911R (1967).ogg](https://commons.wikimedia.org/wiki/File:Porsche_911R_%281967%29.ogg) | Edvvc | CC BY-SA 3.0 |
-| lamborghini-countach : Une Countach au ralenti, puis en accélération. | [Lamborghini Countach - engine and exhaust sound (YouTube uYv1l31kgKc).opus](https://commons.wikimedia.org/wiki/File:Lamborghini_Countach_-_engine_and_exhaust_sound_%28YouTube_uYv1l31kgKc%29.opus) | automobilemusicengines, YouTube | CC BY 3.0 |
-| ferrari-f40 : Une F40. | [Ferrari F40 - engine and exhaust sound (YouTube yfF5gtwxBzY).opus](https://commons.wikimedia.org/wiki/File:Ferrari_F40_-_engine_and_exhaust_sound_%28YouTube_yfF5gtwxBzY%29.opus) | Car Trends, YouTube | CC BY 3.0 |
-| mclaren-f1 : Une F1 GTR de course, de 1995 : le même V12 BMW, sans silencieux de route. | [McLaren-BMW F1 GTR (1995).ogg](https://commons.wikimedia.org/wiki/File:McLaren-BMW_F1_GTR_%281995%29.ogg) | Edvvc | CC BY-SA 3.0 |
+| jaguar-e-type : Une Type D de 1956 : son aînée de course, même famille de six-cylindres. | [Jaguar D-Type Long Nose (1956).ogg](https://commons.wikimedia.org/wiki/File:Jaguar_D-Type_Long_Nose_(1956).ogg) | Edvvc | CC BY-SA 3.0 |
+| ferrari-250-gto : La 250 GT Breadvan de 1961 : une cousine, animée par le même V12 de 3 litres. | [Ferrari 250 GT SWB Breadvan (1961).ogg](https://commons.wikimedia.org/wiki/File:Ferrari_250_GT_SWB_Breadvan_(1961).ogg) | Edvvc | CC BY-SA 3.0 |
+| ford-gt40 : Une GT40 de 1965. | [Ford GT40 (1965) - engine and exhaust sound (YouTube CMkcU4WozHM).opus](https://commons.wikimedia.org/wiki/File:Ford_GT40_(1965)_-_engine_and_exhaust_sound_(YouTube_CMkcU4WozHM).opus) | Italiansupercarvideo, YouTube | CC BY 3.0 |
+| porsche-911-carrera-rs : Une 911 R de 1967 : une ancêtre de course, au six-cylindres plus petit. | [Porsche 911R (1967).ogg](https://commons.wikimedia.org/wiki/File:Porsche_911R_(1967).ogg) | Edvvc | CC BY-SA 3.0 |
+| lamborghini-countach : Une Countach au ralenti, puis en accélération. | [Lamborghini Countach - engine and exhaust sound (YouTube uYv1l31kgKc).opus](https://commons.wikimedia.org/wiki/File:Lamborghini_Countach_-_engine_and_exhaust_sound_(YouTube_uYv1l31kgKc).opus) | automobilemusicengines, YouTube | CC BY 3.0 |
+| ferrari-f40 : Une F40. | [Ferrari F40 - engine and exhaust sound (YouTube yfF5gtwxBzY).opus](https://commons.wikimedia.org/wiki/File:Ferrari_F40_-_engine_and_exhaust_sound_(YouTube_yfF5gtwxBzY).opus) | Car Trends, YouTube | CC BY 3.0 |
+| mclaren-f1 : Une F1 GTR de course, de 1995 : le même V12 BMW, sans silencieux de route. | [McLaren-BMW F1 GTR (1995).ogg](https://commons.wikimedia.org/wiki/File:McLaren-BMW_F1_GTR_(1995).ogg) | Edvvc | CC BY-SA 3.0 |
 | bugatti-veyron : Une Veyron Grand Sport, au départ de la course de côte de Goodwood. | [Bugatti Veyron Grand Sport.ogg](https://commons.wikimedia.org/wiki/File:Bugatti_Veyron_Grand_Sport.ogg) | Edvvc | CC BY-SA 3.0 |
-| ferrari-laferrari : Une LaFerrari. | [Ferrari LaFerrari - engine and exhaust sound (YouTube miX50gTQndk).opus](https://commons.wikimedia.org/wiki/File:Ferrari_LaFerrari_-_engine_and_exhaust_sound_%28YouTube_miX50gTQndk%29.opus) | Erwin Lindsen, YouTube | CC BY 3.0 |
-| porsche-918-spyder : Une 918 Spyder. | [Porsche 918 Spyder - engine and exhaust sound (YouTube LiC9QnoKGA8).opus](https://commons.wikimedia.org/wiki/File:Porsche_918_Spyder_-_engine_and_exhaust_sound_%28YouTube_LiC9QnoKGA8%29.opus) | CTF Cars, YouTube | CC BY 3.0 |
-| bugatti-chiron-ss-300 : Une Chiron de série, même W16. | [Bugatti Chiron - engine and exhaust sound (YouTube BtBU0O3j ZE).opus](https://commons.wikimedia.org/wiki/File:Bugatti_Chiron_-_engine_and_exhaust_sound_%28YouTube_BtBU0O3j_ZE%29.opus) | aTOz, YouTube | CC BY 3.0 |
-| alfa-romeo-carabo : Une Alfa Romeo 33/2 de course, de 1968 : le même V8. | [Alfa Romeo Tipo 33 2 Daytona (1968).ogg](https://commons.wikimedia.org/wiki/File:Alfa_Romeo_Tipo_33_2_Daytona_%281968%29.ogg) | Edvvc | CC BY-SA 3.0 |
+| ferrari-laferrari : Une LaFerrari. | [Ferrari LaFerrari - engine and exhaust sound (YouTube miX50gTQndk).opus](https://commons.wikimedia.org/wiki/File:Ferrari_LaFerrari_-_engine_and_exhaust_sound_(YouTube_miX50gTQndk).opus) | Erwin Lindsen, YouTube | CC BY 3.0 |
+| mclaren-p1 : Une P1. | [McLaren P1 - engine and exhaust sound (YouTube Z6JYvh9rKSc).opus](https://commons.wikimedia.org/wiki/File:McLaren_P1_-_engine_and_exhaust_sound_(YouTube_Z6JYvh9rKSc).opus) | SOL - Supercars of London, YouTube | CC BY 3.0 |
+| porsche-918-spyder : Une 918 Spyder. | [Porsche 918 Spyder - engine and exhaust sound (YouTube LiC9QnoKGA8).opus](https://commons.wikimedia.org/wiki/File:Porsche_918_Spyder_-_engine_and_exhaust_sound_(YouTube_LiC9QnoKGA8).opus) | CTF Cars, YouTube | CC BY 3.0 |
+| koenigsegg-jesko : Une Agera, le modèle qui la précède. | [Koenigsegg Agera.ogg](https://commons.wikimedia.org/wiki/File:Koenigsegg_Agera.ogg) | Edvvc | CC BY-SA 3.0 |
+| bugatti-chiron-ss-300 : Une Chiron de série, même W16. | [Bugatti Chiron - engine and exhaust sound (YouTube BtBU0O3j ZE).opus](https://commons.wikimedia.org/wiki/File:Bugatti_Chiron_-_engine_and_exhaust_sound_(YouTube_BtBU0O3j_ZE).opus) | aTOz, YouTube | CC BY 3.0 |
+| alfa-romeo-carabo : Une Alfa Romeo 33/2 de course, de 1968 : le même V8. | [Alfa Romeo Tipo 33 2 Daytona (1968).ogg](https://commons.wikimedia.org/wiki/File:Alfa_Romeo_Tipo_33_2_Daytona_(1968).ogg) | Edvvc | CC BY-SA 3.0 |
+
+### Contrôle de qualité et d'attribution des enregistrements
+
+Les quatorze extraits ont été analysés automatiquement, sans écoute humaine, le 28 décembre 2026 : spectrogramme, harmonicité (détection de peigne sur la somme des harmoniques), variation de régime (écart-type du logarithme de la fréquence fondamentale), périodicité (autocorrélation de l'enveloppe d'attaque, pour repérer une musique de fond) et mesure de crêtes. Chaque extrait a ensuite été recoupé sur la fenêtre la mieux notée de la source, normalisé à −17 LUFS, avec fondus.
+
+| Enregistrement | Note | Harmonicité | Variation de régime | Pulsation | Véhicule entendu |
+| --- | --- | --- | --- | --- | --- |
+| jaguar-e-type | 20.5 | 0.14 | 0.47 | 0.10 | cousine : une Type D de 1956 |
+| ferrari-250-gto | 24.2 | 0.18 | 0.34 | 0.08 | cousine : une 250 GT Breadvan de 1961 |
+| ford-gt40 | 27.4 | 0.17 | 0.68 | 0.09 | le modèle nommé |
+| porsche-911-carrera-rs | 25.7 | 0.16 | 0.58 | 0.08 | cousine : une 911 R de 1967 |
+| lamborghini-countach | 17.8 | 0.14 | 0.25 | 0.09 | le modèle nommé |
+| ferrari-f40 | 24.6 | 0.15 | 0.62 | 0.11 | le modèle nommé |
+| mclaren-f1 | 21.4 | 0.15 | 0.41 | 0.13 | cousine : une F1 GTR de course de 1995 |
+| bugatti-veyron | 17.3 | 0.14 | 0.27 | 0.10 | le modèle nommé |
+| ferrari-laferrari | 25.2 | 0.19 | 0.30 | 0.11 | le modèle nommé |
+| mclaren-p1 | 28.5 | 0.24 | 0.20 | 0.12 | le modèle nommé |
+| porsche-918-spyder | 34.3 | 0.22 | 0.56 | 0.06 | le modèle nommé |
+| koenigsegg-jesko | 17.0 | 0.15 | 0.28 | 0.18 | cousine : une Agera de 2011 |
+| bugatti-chiron-ss-300 | 27.1 | 0.20 | 0.42 | 0.03 | le modèle nommé |
+| alfa-romeo-carabo | 23.1 | 0.16 | 0.74 | 0.16 | cousine : une Alfa Romeo 33/2 de 1968 |
+
+Résultats : aucune musique de fond détectée (pulsation ≤ 0,18 partout), aucune saturation (crêtes nulles sur les quatorze), aucun extrait silencieux. Six extraits portent une cousine ou une variante de course, annoncée : voir la colonne de droite, reprise dans la page de la voiture et dans ce registre. 6 voitures n'ont pas d'enregistrement : mercedes-300-sl, lamborghini-miura-sv, porsche-959, lancia-stratos-zero, mercedes-c111, peugeot-onyx — elles restent muettes plutôt que d'emprunter un son d'un autre modèle.
+
+Les plus faibles : koenigsegg-jesko (17.0), bugatti-veyron (17.3), lamborghini-countach (17.8). Ce sont des sources courtes ou lointaines, authentiques mais pauvres en harmoniques. Une écoute humaine reste nécessaire avant une mise en production : l'analyse mesure la structure du signal, pas l'agrément.
 
 ## Polices et outils
 

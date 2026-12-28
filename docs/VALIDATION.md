@@ -43,5 +43,5 @@ Quatre tours de six pages : 4,6 puis 4,9 Mo de tas, 177 nœuds stables, jamais p
 
 - Les reflets sont interprétés à partir d'une photographie, et non mesurés.
 - La Type E et la Stratos Zero viennent d'images de 1 920 px : un peu moins nettes en gros plan.
-- Six voitures n'ont pas d'enregistrement ; cinq portent celui d'une cousine, annoncé comme tel. Les sons n'ont pas été écoutés par une personne.
+- Six voitures n'ont pas d'enregistrement ; six extraits portent une cousine ou une variante de course, annoncée dans la page. Les quatorze sons ont été analysés automatiquement le 28 décembre (harmonicité, variation de régime, recherche de musique de fond, crêtes) et recoupés sur leur meilleure fenêtre : aucune musique, aucune saturation, aucun silence. Trois restent pauvres (Jesko 17,0, Veyron 17,3, Countach 17,8) faute de source meilleure. **Aucun son n'a été écouté par une personne** : l'analyse mesure la structure du signal, pas l'agrément. Voir docs/MEDIAS.md.
 - Certaines photographies de salon montrent des visiteurs au second plan, et des plaques.
