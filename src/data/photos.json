@@ -1,0 +1,452 @@
+[
+{
+"id": "mercedes-300-sl-0",
+"car": "mercedes-300-sl",
+"w": 1600,
+"h": 1200,
+"caption": "Le volant et le tableau de bord",
+"file": "File:MB_300SL_Steering_Wheel.jpg",
+"author": "WiMaker",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "jaguar-e-type-0",
+"car": "jaguar-e-type",
+"w": 1600,
+"h": 1064,
+"caption": "Le volant de bois et ses compteurs",
+"file": "File:Jaguar_E_Typ_innen.JPG",
+"author": "Werner100359",
+"license": "CC BY 3.0"
+},
+{
+"id": "jaguar-e-type-1",
+"car": "jaguar-e-type",
+"w": 1600,
+"h": 1064,
+"caption": "Le moteur XK, capot relevé",
+"file": "File:Jaguar_E-Type_Engine_(41304585332).jpg",
+"author": "Thomas Vogt from Paderborn, Deutschland",
+"license": "CC BY-SA 2.0"
+},
+{
+"id": "jaguar-e-type-2",
+"car": "jaguar-e-type",
+"w": 1600,
+"h": 888,
+"caption": "Une Type E coupé vue de l’arrière",
+"file": "File:1967_Jaguar_E-Type_4.2_FHC_in_Opalescent_Dark_Green,_rear_right.jpg",
+"author": "Mr.choppers",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "ferrari-250-gto-0",
+"car": "ferrari-250-gto",
+"w": 1600,
+"h": 1067,
+"caption": "La grille du levier, à travers la vitre",
+"file": "File:Ferrari_250_GTO_cockpit.jpg",
+"author": "35mmMan",
+"license": "CC BY 2.0"
+},
+{
+"id": "ferrari-250-gto-1",
+"car": "ferrari-250-gto",
+"w": 1600,
+"h": 1200,
+"caption": "La queue coupée net",
+"file": "File:Ferrari_250_GTO_rear_(520935929).jpg",
+"author": "Mike Roberts from London, United Kingdom",
+"license": "CC BY-SA 2.0"
+},
+{
+"id": "ford-gt40-1",
+"car": "ford-gt40",
+"w": 1600,
+"h": 796,
+"caption": "Une GT40 numéro 2, vue de l’arrière",
+"file": "File:1966_Ford_GT40_HCC24_Rear.jpg",
+"author": "MrWalkr",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "porsche-911-carrera-rs-0",
+"car": "porsche-911-carrera-rs",
+"w": 1600,
+"h": 1067,
+"caption": "Une Carrera RS blanche, vue de l’arrière",
+"file": "File:Techno_Classica_2018,_Essen_(IMG_0021).jpg",
+"author": "Matti Blume",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "porsche-911-carrera-rs-1",
+"car": "porsche-911-carrera-rs",
+"w": 1600,
+"h": 1067,
+"caption": "La queue de canard",
+"file": "File:Paris_-_RM_auctions_-_20150204_-_Porsche_911_Carrera_RS_2.7_sport_Lightweight_-_1973_-_005.jpg",
+"author": "Thesupermat",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "lamborghini-miura-sv-0",
+"car": "lamborghini-miura-sv",
+"w": 1600,
+"h": 1200,
+"caption": "Le V12 et sa boîte, d’un seul bloc",
+"file": "File:Moteur_de_lamborghini_Miura.jpg",
+"author": "Loadsas",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "lamborghini-miura-sv-1",
+"car": "lamborghini-miura-sv",
+"w": 1600,
+"h": 1200,
+"caption": "Le V12 dans la voiture",
+"file": "File:Miura_Engine_Detail.JPG",
+"author": "Torw",
+"license": "CC BY-SA 3.0"
+},
+{
+"id": "lamborghini-miura-sv-2",
+"car": "lamborghini-miura-sv",
+"w": 1600,
+"h": 900,
+"caption": "Les persiennes d’une SV jaune",
+"file": "File:Lamborghini_Miura_SV_in_Yellow,_rear_right.jpg",
+"author": "PeterHoch",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "porsche-959-2",
+"car": "porsche-959",
+"w": 1600,
+"h": 675,
+"caption": "L’anneau arrière",
+"file": "File:Porsche_959_–_Heckansicht_(2),_21._März_2013,_Düsseldorf.jpg",
+"author": "M 93",
+"license": "CC BY-SA 3.0 de"
+},
+{
+"id": "ferrari-f40-0",
+"car": "ferrari-f40",
+"w": 1086,
+"h": 1600,
+"caption": "La porte ouverte : tirette, pas de poignée",
+"file": "File:F40_interior_(10319352826).jpg",
+"author": "Vetatur Fumare",
+"license": "CC BY-SA 2.0"
+},
+{
+"id": "ferrari-f40-1",
+"car": "ferrari-f40",
+"w": 1600,
+"h": 1200,
+"caption": "Le V8 et ses échangeurs",
+"file": "File:F40_Ferrari_engine.JPG",
+"author": "Pitak",
+"license": "CC BY-SA 3.0"
+},
+{
+"id": "ferrari-f40-2",
+"car": "ferrari-f40",
+"w": 1600,
+"h": 822,
+"caption": "Trois sorties, quatre feux",
+"file": "File:1990_Ferrari_F40_2.9_Rear.jpg",
+"author": "Vauxford",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "mclaren-f1-0",
+"car": "mclaren-f1",
+"w": 1190,
+"h": 1440,
+"caption": "Le siège du milieu",
+"file": "File:Orange_McLaren_F1_interior.jpg",
+"author": "Eliot from Las Vegas",
+"license": "CC BY-SA 2.0"
+},
+{
+"id": "mclaren-f1-1",
+"car": "mclaren-f1",
+"w": 1206,
+"h": 1600,
+"caption": "La feuille d’or autour du moteur",
+"file": "File:McLaren_F1_Engine_Bay.jpg",
+"author": "Calreyn88",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "mclaren-f1-2",
+"car": "mclaren-f1",
+"w": 1600,
+"h": 1006,
+"caption": "L’arrière, sans aileron",
+"file": "File:1996_McLaren_F1_Chassis_No_63_6.1_Rear.jpg",
+"author": "Chelsea Jay",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "lamborghini-countach-0",
+"car": "lamborghini-countach",
+"w": 1600,
+"h": 1067,
+"caption": "L’habitacle de cuir",
+"file": "File:Lamborghini_Countach_LP400,_TC_24,_Essen_(TCE42916-RR).jpg",
+"author": "Matti Blume",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "lamborghini-countach-1",
+"car": "lamborghini-countach",
+"w": 1600,
+"h": 1067,
+"caption": "La LP400 vue de l’arrière",
+"file": "File:Rétromobile_2017_-_Lamborghini_Countach_LP400_«Periscopica»_-_1975_-_002.jpg",
+"author": "Thesupermat",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "bugatti-veyron-0",
+"car": "bugatti-veyron",
+"w": 1600,
+"h": 915,
+"caption": "La console en aluminium bouchonné",
+"file": "File:Bugatti_Veyron_16.4_–_Innenraum,_5._April_2012,_Düsseldorf.jpg",
+"author": "M 93",
+"license": "CC BY-SA 3.0 de"
+},
+{
+"id": "bugatti-veyron-1",
+"car": "bugatti-veyron",
+"w": 1600,
+"h": 1002,
+"caption": "Le W16, à ciel ouvert",
+"file": "File:Bugatti_Veyron_8.0-litre_W16-cylinder_engine_-_Flickr_-_exfordy.jpg",
+"author": "Brian Snelson from Hockley, Essex, England",
+"license": "CC BY 2.0"
+},
+{
+"id": "bugatti-veyron-2",
+"car": "bugatti-veyron",
+"w": 1600,
+"h": 1065,
+"caption": "Le moyeu",
+"file": "File:Bugatti_Veyron_Wheel_(4664245920).jpg",
+"author": "THOR",
+"license": "CC BY 2.0"
+},
+{
+"id": "ferrari-laferrari-0",
+"car": "ferrari-laferrari",
+"w": 1600,
+"h": 1067,
+"caption": "La poupe",
+"file": "File:LaFerrari_Rear_(18305363716).jpg",
+"author": "Axion23",
+"license": "CC BY 2.0"
+},
+{
+"id": "ferrari-laferrari-1",
+"car": "ferrari-laferrari",
+"w": 1600,
+"h": 1068,
+"caption": "L’aile et le rétroviseur d’une LaFerrari blanche",
+"file": "File:Matte_White_Ferrari_LaFerrari_from_Qatar_(19378084354).jpg",
+"author": "Axion23",
+"license": "CC BY 2.0"
+},
+{
+"id": "mclaren-p1-0",
+"car": "mclaren-p1",
+"w": 1600,
+"h": 1060,
+"caption": "La sortie d’échappement",
+"file": "File:Geneva_MotorShow_2013_-_McLaren_P1_Exhaust_pipe.jpg",
+"author": "Clément Bucco-Lechat",
+"license": "CC BY-SA 3.0"
+},
+{
+"id": "mclaren-p1-1",
+"car": "mclaren-p1",
+"w": 1600,
+"h": 869,
+"caption": "L’aileron déployé",
+"file": "File:2014_McLaren_P1_HDK_Rear.jpg",
+"author": "MrWalkr",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "mclaren-p1-2",
+"car": "mclaren-p1",
+"w": 1600,
+"h": 1067,
+"caption": "Le phare de l’étude de 2012",
+"file": "File:McLaren_P1_-_Mondial_de_l'Automobile_de_Paris_2012_-_005.jpg",
+"author": "Thesupermat",
+"license": "CC BY-SA 3.0"
+},
+{
+"id": "porsche-918-spyder-0",
+"car": "porsche-918-spyder",
+"w": 1600,
+"h": 1060,
+"caption": "Les échappements, vers le haut",
+"file": "File:Exhaust_of_the_Spyder_(32365977614).jpg",
+"author": "Paulius Malinovskis from Uppsala, Sweden",
+"license": "CC BY 2.0"
+},
+{
+"id": "porsche-918-spyder-1",
+"car": "porsche-918-spyder",
+"w": 1600,
+"h": 1067,
+"caption": "L’aile arrière",
+"file": "File:2015_Porsche_918_Spyder_Rear_Quarter_LC24.jpg",
+"author": "MrWalkr",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "koenigsegg-jesko-0",
+"car": "koenigsegg-jesko",
+"w": 1600,
+"h": 894,
+"caption": "L’aileron vu de l’arrière",
+"file": "File:2023_Koenigsegg_Jesko_Rear_LC24.jpg",
+"author": "MrWalkr",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "koenigsegg-jesko-1",
+"car": "koenigsegg-jesko",
+"w": 1600,
+"h": 1068,
+"caption": "L’habitacle",
+"file": "File:Koenigsegg_Jesko_Auto_Zuerich_2023_1X7A1376.jpg",
+"author": "Alexander-93",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "koenigsegg-jesko-2",
+"car": "koenigsegg-jesko",
+"w": 1600,
+"h": 1068,
+"caption": "La Jesko ouverte",
+"file": "File:Koenigsegg_Jesko_Auto_Zuerich_2023_1X7A0974.jpg",
+"author": "Alexander-93",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "bugatti-chiron-ss-300-0",
+"car": "bugatti-chiron-ss-300",
+"w": 1600,
+"h": 699,
+"caption": "La queue allongée",
+"file": "File:2020_Bugatti_Chiron_Super_Sport_300+_Rear.jpg",
+"author": "Joshua Hickey",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "alfa-romeo-carabo-0",
+"car": "alfa-romeo-carabo",
+"w": 1600,
+"h": 953,
+"caption": "Les lames sur le moteur",
+"file": "File:1968_Alfa_Romeo_Carabo_rear_side_(cropped).jpg",
+"author": "pelican-actor",
+"license": "CC BY 2.0"
+},
+{
+"id": "alfa-romeo-carabo-1",
+"car": "alfa-romeo-carabo",
+"w": 1600,
+"h": 1200,
+"caption": "La porte levée",
+"file": "File:Alfa_Romeo_Carabo_at_Pavillon_l'Automobile_et_la_Mode_Mondial_de_l’Automobile_de_Paris_2014-10.jpg",
+"author": "Mohatatou",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "lancia-stratos-zero-0",
+"car": "lancia-stratos-zero",
+"w": 1600,
+"h": 1067,
+"caption": "La signature de Bertone",
+"file": "File:Lancia_Stratos_Zero_(7522680860).jpg",
+"author": "Dustin May from Detroit, MI",
+"license": "CC BY-SA 2.0"
+},
+{
+"id": "lancia-stratos-zero-1",
+"car": "lancia-stratos-zero",
+"w": 1600,
+"h": 1200,
+"caption": "Le profil, au musée Petersen",
+"file": "File:Petersen_Museum_(48880277107).jpg",
+"author": "zombieite",
+"license": "CC BY 2.0"
+},
+{
+"id": "mercedes-c111-0",
+"car": "mercedes-c111",
+"w": 1600,
+"h": 1200,
+"caption": "Le tableau de bord d’une C111-II",
+"file": "File:1970_Mercedes-Benz_C111-II_(chassis_no_33),_dashboard.jpg",
+"author": "Mr.choppers",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "mercedes-c111-1",
+"car": "mercedes-c111",
+"w": 1600,
+"h": 1200,
+"caption": "Le moteur",
+"file": "File:1970_Mercedes-Benz_C111-II_(chassis_no_33),_engine_-_right.jpg",
+"author": "Mr.choppers",
+"license": "CC BY-SA 4.0"
+},
+{
+"id": "mercedes-c111-2",
+"car": "mercedes-c111",
+"w": 1600,
+"h": 1200,
+"caption": "La jante",
+"file": "File:Mercedes-Benz_C111-II_wheel.JPG",
+"author": "Kinka",
+"license": "CC BY-SA 3.0"
+},
+{
+"id": "peugeot-onyx-0",
+"car": "peugeot-onyx",
+"w": 1060,
+"h": 1600,
+"caption": "La tranche de la porte",
+"file": "File:Geneva_MotorShow_2013_-_Peugeot_Onyx_door_detail_1.jpg",
+"author": "Clément Bucco-Lechat",
+"license": "CC BY-SA 3.0"
+},
+{
+"id": "peugeot-onyx-1",
+"car": "peugeot-onyx",
+"w": 1600,
+"h": 1060,
+"caption": "La roue arrière",
+"file": "File:Geneva_MotorShow_2013_-_Peugeot_Onyx_rear_tyre.jpg",
+"author": "Clément Bucco-Lechat",
+"license": "CC BY-SA 3.0"
+},
+{
+"id": "peugeot-onyx-2",
+"car": "peugeot-onyx",
+"w": 1600,
+"h": 1060,
+"caption": "La calandre",
+"file": "File:Geneva_MotorShow_2013_-_Peugeot_Onyx_front.jpg",
+"author": "Clément Bucco-Lechat",
+"license": "CC BY-SA 3.0"
+}
+]

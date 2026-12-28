@@ -15,7 +15,6 @@ export default defineConfig({
         // Code splitting : vendors isolés pour un cache long terme optimal
         manualChunks: {
           react: ["react", "react-dom", "react-router-dom"],
-          motion: ["framer-motion"],
         },
       },
     },

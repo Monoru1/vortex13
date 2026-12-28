@@ -1,238 +1,32 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
-import { Search, X } from "lucide-react";
-import { Seo } from "@/components/seo/Seo";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Reveal } from "@/components/ui/Reveal";
-import { CarImage } from "@/components/ui/CarImage";
-import { CATEGORIES, VEHICLES, type CategoryId } from "@/data/vehicles";
-import { cn, EASE, sanitize } from "@/lib/utils";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { director } from "@/stage/director";
+import { ENV } from "@/stage/env";
+import { CARS, ROOMS, roomOf, type Car } from "@/data/cars";
+import { nf, useMeta, useWide } from "@/ui/hooks";
 
-type Filter = CategoryId | "tous";
-
+const SORTS: Record<string, [string, (c: Car) => number, (c: Car) => string]> = { annee: ["Année", (c) => c.year, (c) => String(c.year)], puissance: ["Puissance", (c) => -c.ch, (c) => `${nf(c.ch)} ch`], vitesse: ["Vitesse", (c) => -(c.kmh ?? 0), (c) => (c.kmh ? `${c.kmh} km/h` : "non mesurée")], hauteur: ["Hauteur", (c) => c.mm, (c) => `${(c.mm / 10).toFixed(0)} cm`] };
+const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 export default function Collections() {
-  const { hash } = useLocation();
-  /* Le filtre est résolu DÈS le premier rendu à partir du hash. La grille se
-     monte donc directement dans le bon état : aucune transition 20→N au
-     montage, donc aucune sortie AnimatePresence ni animation `layout` de la
-     liste — c'est cette transition de montage qui laissait le conteneur
-     dimensionné pour l'état pré-filtre (le grand vide avant la 1re carte). */
-  const [filter, setFilter] = useState<Filter>(() => {
-    const id = hash.replace("#", "") as CategoryId;
-    return CATEGORIES.some((c) => c.id === id) ? id : "tous";
-  });
-  const [query, setQuery] = useState("");
-  const toolbarRef = useRef<HTMLDivElement>(null);
-
-  /* Lien profond depuis l'accueil (/collections#hypercars) :
-     1. présélectionne la salle ;
-     2. une fois la page montée et peinte, aligne la barre d'outils — donc la
-        collection — précisément sous la navbar fixe (72 px).
-     La position est mesurée via offsetTop cumulé, insensible aux transforms
-     d'animation d'entrée, pour un calage exact et non « presque le footer ». */
-  useEffect(() => {
-    const id = hash.replace("#", "") as CategoryId;
-    if (!CATEGORIES.some((c) => c.id === id)) return;
-    setFilter(id);
-
-    const NAVBAR = 72;
-    const absoluteTop = (el: HTMLElement) => {
-      let y = 0;
-      let node: HTMLElement | null = el;
-      while (node) {
-        y += node.offsetTop;
-        node = node.offsetParent as HTMLElement | null;
-      }
-      return y;
-    };
-
-    let raf1 = 0;
-    let raf2 = 0;
-    const align = () => {
-      const bar = toolbarRef.current;
-      if (!bar) return;
-      window.scrollTo({ top: Math.max(0, absoluteTop(bar) - NAVBAR), behavior: "smooth" });
-    };
-    /* Deux frames : la page paresseuse est montée et peinte avant la mesure. */
-    raf1 = requestAnimationFrame(() => {
-      raf2 = requestAnimationFrame(align);
-    });
-    return () => {
-      cancelAnimationFrame(raf1);
-      cancelAnimationFrame(raf2);
-    };
-  }, [hash]);
-
-  const results = useMemo(() => {
-    const q = sanitize(query).toLowerCase();
-    return VEHICLES.filter((v) => {
-      const inCategory = filter === "tous" || v.category === filter;
-      const inSearch =
-        q.length === 0 ||
-        `${v.brand} ${v.name} ${v.country} ${v.year}`.toLowerCase().includes(q);
-      return inCategory && inSearch;
-    });
-  }, [filter, query]);
-
-  const activeCategory = CATEGORIES.find((c) => c.id === filter);
-
+  const [q, setQ] = useSearchParams(), room = roomOf(q.get("salle") ?? q.get("collection")), sort = SORTS[q.get("tri") ?? ""] ? q.get("tri")! : "annee", text = q.get("recherche") ?? "", wide = useWide(), list = useRef<HTMLOListElement>(null), [now, setNow] = useState(0);
+  useMeta(room ? `Salle ${room.roman}, ${room.label}` : "Les vingt voitures", "Vingt voitures dans quatre salles : classiques, supercars, hypercars et concept-cars. Filtrer, trier, chercher.");
+  const cars = useMemo(() => { const t = plain(text.trim()); return CARS.filter((c) => (!room || c.room === room.id) && (!t || plain(`${c.full} ${c.brand} ${c.country} ${c.designer} ${c.year} ${c.engine.label}`).includes(t))).sort((a, b) => SORTS[sort][1](a) - SORTS[sort][1](b)); }, [room, sort, text]);
+  const put = (k: string, v: string | null) => { const n = new URLSearchParams(q); n.delete("collection"); if (v) n.set(k, v); else n.delete(k); setQ(n, { replace: k === "recherche", preventScrollReset: true }); };
+  const show = useCallback((c?: Car) => { if (c) director.show({ slug: c.slug, name: c.name, wall: false, ...(wide ? { x: 0.68, y: 0.7, w: 0.56 } : { x: 0.5, y: 0.41, w: 0.98 }) }); }, [wide]);
+  const key = cars.map((c) => c.slug).join(); const first = useRef(true);
+  useEffect(() => { setNow(0); if (!first.current && list.current && scrollY > 0) scrollTo({ top: 0, behavior: "instant" }); first.current = false; }, [key]);
+  useEffect(() => { show(cars[Math.min(now, cars.length - 1)]); }, [now, cars, show]);
+  useEffect(() => { let raf = 0; const f = () => { raf = 0; const it = list.current?.children; if (!it) return; const line = innerHeight * (wide ? 0.5 : 0.68); let best = 0, d = 1e9; for (let i = 0; i < it.length; i++) { const r = it[i].getBoundingClientRect(), k = Math.abs(r.top + r.height / 2 - line); if (k < d) { d = k; best = i; } } setNow(best); }; const ask = () => { if (!raf) raf = requestAnimationFrame(f); }; addEventListener("scroll", ask, { passive: true }); return () => { removeEventListener("scroll", ask); cancelAnimationFrame(raf); }; }, [key, wide]);
   return (
-    <>
-      <Seo
-        title="Collections"
-        description="Explorez les quatre collections du musée VORTEX : Classiques, Supercars, Hypercars et Concept Cars — 20 fiches détaillées."
-      />
-      <header className="shell pb-16 pt-40 md:pb-20">
-        <SectionHeading
-          level={1}
-          eyebrow={`Collection permanente — ${VEHICLES.length} fiches en ligne`}
-          lines={["Les machines,", "une par une"]}
-          lead="Chaque véhicule de la collection possède sa fiche complète : histoire, télémétrie, anecdotes et chronologie."
-        />
-      </header>
-
-      {/* Barre d'outils : filtres + recherche */}
-      <div ref={toolbarRef} className="sticky top-[72px] z-30 border-b border-white/10 bg-[#09090b]/70 backdrop-blur-sm">
-        <div className="shell flex flex-col gap-3 py-3 md:flex-row md:items-center">
-          <div className="no-scrollbar -mx-6 flex gap-2 overflow-x-auto px-6 md:mx-0 md:overflow-visible md:px-0" role="group" aria-label="Filtrer par collection">
-            {(["tous", ...CATEGORIES.map((c) => c.id)] as Filter[]).map((f) => (
-              <button
-                key={f}
-                onClick={() => setFilter(f)}
-                aria-pressed={filter === f}
-                className={cn(
-                  "shrink-0 border-b border-transparent px-2 py-2 font-mono text-[9px] uppercase tracking-[0.22em] transition-colors duration-300",
-                  filter === f
-                    ? "border-vortex text-white"
-                    : "text-white/55 hover:border-white/20 hover:text-white",
-                )}
-              >
-                {f === "tous" ? "Tous" : CATEGORIES.find((c) => c.id === f)!.label}
-              </button>
-            ))}
-          </div>
-
-          <label className="relative ml-auto flex min-w-[14rem] flex-1 items-center md:max-w-xs">
-            <Search size={14} className="absolute left-3 text-white/45" aria-hidden="true" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Rechercher un modèle, une marque…"
-              aria-label="Rechercher un véhicule"
-              className="w-full border border-white/10 bg-white/[0.02] py-2.5 pl-9 pr-9 font-mono text-[11px] tracking-[0.12em] text-white placeholder:text-white/35 focus:border-white/25 focus:outline-none"
-            />
-            {query && (
-              <button
-                onClick={() => setQuery("")}
-                aria-label="Effacer la recherche"
-                className="absolute right-2 text-white/50 hover:text-white"
-              >
-                <X size={14} />
-              </button>
-            )}
-          </label>
-        </div>
+    <div className="cars">
+      <div className="bar" style={{ background: `color-mix(in srgb, ${cars[now] ? ENV[cars[now].slug].floor : "var(--floor)"} 99.6%, transparent)` }}>
+        <h1>{room ? room.title : "Vingt voitures"}</h1>
+        <div className="picks" role="group" aria-label="Salles"><button type="button" aria-pressed={!room} onClick={() => put("salle", null)}>Toutes</button>{ROOMS.map((r) => <button type="button" key={r.id} aria-pressed={room?.id === r.id} onClick={() => put("salle", r.id)}>{r.label}</button>)}</div>
+        <div className="finds"><label>Trier par <select value={sort} onChange={(e) => put("tri", e.target.value === "annee" ? null : e.target.value)}>{Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v[0].toLowerCase()}</option>)}</select></label><label className="seek"><span className="vh">Chercher une voiture</span><input type="search" placeholder="Chercher" value={text} onChange={(e) => put("recherche", e.target.value || null)} /></label></div>
+        <p className="vh" role="status">{cars.length} voiture{cars.length > 1 ? "s" : ""}</p>
       </div>
-
-      {/* Bandeau d'identité de la collection sélectionnée */}
-      <AnimatePresence mode="wait">
-        {activeCategory && (
-          <motion.div
-            key={activeCategory.id}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5, ease: EASE }}
-            className="shell pt-10"
-          >
-            <div className="border-l-2 pl-6" style={{ borderColor: activeCategory.accent }}>
-              <p className="font-mono text-[10px] uppercase tracking-[0.26em]" style={{ color: activeCategory.accent }}>
-                {activeCategory.period}
-              </p>
-              <p className="mt-2 max-w-2xl text-lg text-smoke">{activeCategory.intro}</p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Grille de véhicules */}
-      <section className="shell pb-28 pt-12" aria-live="polite">
-        <p className="telemetry mb-8">
-          {results.length} véhicule{results.length > 1 ? "s" : ""} affiché{results.length > 1 ? "s" : ""}
-        </p>
-
-        {results.length === 0 ? (
-          <EmptyState onReset={() => { setQuery(""); setFilter("tous"); }} />
-        ) : (
-          <motion.ul layout className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence>
-              {results.map((v, i) => (
-                <motion.li
-                  layout
-                  key={v.slug}
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{ duration: 0.5, delay: Math.min(i * 0.04, 0.3), ease: EASE }}
-                >
-                  <Link to={`/vehicules/${v.slug}`} className="group block">
-                    <div className="relative overflow-hidden">
-                      <CarImage
-                        src={v.image}
-                        alt={`${v.brand} ${v.name} (${v.year})`}
-                        className="aspect-[4/3]"
-                        imgClassName="transition-transform duration-[1.1s] ease-vortex group-hover:scale-[1.06]"
-                      />
-                      <span
-                        className="absolute left-0 top-4 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white"
-                        style={{ background: CATEGORIES.find((c) => c.id === v.category)!.accent }}
-                      >
-                        {CATEGORIES.find((c) => c.id === v.category)!.label}
-                      </span>
-                    </div>
-                    <div className="mt-5 flex items-baseline justify-between gap-4">
-                      <div>
-                        <p className="telemetry">{v.brand}</p>
-                        <h2 className="mt-1 text-xl font-black uppercase tracking-tight transition-colors group-hover:text-vortex">
-                          {v.name}
-                        </h2>
-                      </div>
-                      <p className="font-mono text-sm text-smoke">{v.year}</p>
-                    </div>
-                    <div className="mt-3 flex gap-5 border-t border-line pt-3 font-mono text-[10px] uppercase tracking-widest text-smoke">
-                      <span>{v.powerCh} ch</span>
-                      <span>{v.topSpeedKmh} km/h</span>
-                      <span>0–100 : {v.accelS} s</span>
-                    </div>
-                  </Link>
-                </motion.li>
-              ))}
-            </AnimatePresence>
-          </motion.ul>
-        )}
-      </section>
-    </>
-  );
-}
-
-/** État vide : une invitation à agir, jamais un cul-de-sac. */
-function EmptyState({ onReset }: { onReset: () => void }) {
-  return (
-    <Reveal>
-      <div className="grid place-items-center border border-dashed border-line py-24 text-center">
-        <p className="font-display text-2xl font-black uppercase tracking-tight">Aucun véhicule ne correspond</p>
-        <p className="mt-3 max-w-sm text-sm text-smoke">
-          Essayez un autre terme — une marque, un pays, une année — ou repartez de la collection complète.
-        </p>
-        <button
-          onClick={onReset}
-          className="mt-8 border border-line px-6 py-3 font-mono text-[11px] uppercase tracking-[0.22em] transition-colors hover:border-vortex hover:text-vortex"
-        >
-          Réinitialiser les filtres
-        </button>
-      </div>
-    </Reveal>
+      {cars.length ? <ol ref={list} className="list">{cars.map((c, i) => <li key={c.slug} className={i === now ? "now" : i < now - 1 ? "past" : ""}><Link to={`/vehicules/${c.slug}`} onMouseEnter={() => wide && setNow(i)} onFocus={() => setNow(i)}><span className="big">{c.name}</span><span className="sub">{c.brand}, {sort === "annee" ? c.year : `${c.year}, ${SORTS[sort][2](c)}`}</span></Link></li>)}</ol>
+        : <p className="none">Aucune voiture ne correspond. <button type="button" className="go thin" onClick={() => setQ({}, { replace: true })}>Tout afficher</button></p>}
+    </div>
   );
 }

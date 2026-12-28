@@ -1,0 +1,17 @@
+const img = (s) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = `/voitures/${s}.webp`; });
+const fit = (c) => { const d = Math.min(2, devicePixelRatio); c.width = c.clientWidth * d; c.height = c.clientHeight * d; const x = c.getContext("2d"); x.scale(d, d); return [x, c.clientWidth, c.clientHeight]; };
+const prog = () => Math.min(1, Math.max(0, scrollY / (document.documentElement.scrollHeight - innerHeight)));
+const loop = (draw) => { let r = 0; const ask = () => { r ||= requestAnimationFrame(() => { r = 0; draw(); }); }; addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); ask(); };
+if (document.body.classList.contains("a")) {
+  const hall = document.getElementById("hall"), T = [["jaguar-e-type", "Type E, 1961. Le gardien dit qu'elle respire encore."], ["ford-gt40", "GT40, 1966. Elle aurait dû gagner."], ["alfa-romeo-carabo", "Carabo, 1968. Approchez doucement."], ["mercedes-c111", "C111, 1970. Personne n'a eu le droit de l'acheter."]];
+  for (const [s, t] of T) { const f = document.createElement("figure"); f.innerHTML = `<div><img class="dark" src="/voitures/${s}.webp" alt=""><img class="lit" src="/voitures/${s}.webp" alt="${t}"></div><figcaption>${t}</figcaption>`; hall.append(f); }
+  const lamp = (e) => hall.querySelectorAll(".lit").forEach((l) => { const r = l.getBoundingClientRect(); l.style.setProperty("--x", `${e.clientX - r.left}px`); l.style.setProperty("--y", `${e.clientY - r.top}px`); }); addEventListener("pointermove", lamp); addEventListener("pointerdown", lamp); hall.addEventListener("wheel", (e) => { hall.scrollLeft += e.deltaY; }, { passive: true }); setTimeout(() => lamp({ clientX: innerWidth * .4, clientY: innerHeight * .5 }), 400);
+}
+if (document.body.classList.contains("b")) {
+  const c = document.querySelector("canvas"), p = document.querySelector("p"), i = await img("ferrari-250-gto"), L = ["Une roue ne sait pas encore qu'elle ira vite.", "Un phare regarde. Une ouïe respire.", "Le métal se souvient du marteau.", "Et tout à coup, une voiture."], N = 9;
+  loop(() => { const [x, W, H] = fit(c), t = prog(), k = 1 - Math.min(1, t * 1.25), e = k * k * (3 - 2 * k), w = Math.min(W * .86, H * 1.35), h = (w * i.height) / i.width, sw = i.width / N; for (let n = 0; n < N; n++) { const o = n - (N - 1) / 2, z = 1 + e * (.5 + .4 * Math.sin(n * 2.1)), X = W / 2 + (o * w) / N * (1 + e * 1.5), Y = H * .44 + Math.sin(n * 1.7) * e * H * .3; x.save(); x.translate(X, Y); x.rotate(Math.sin(n * 3.3) * e * .12); x.scale(z, z); x.filter = `grayscale(${e})`; x.drawImage(i, n * sw, 0, sw + 1, i.height, -w / N / 2, -h / 2, w / N + 1, h); x.restore(); } p.textContent = L[Math.min(3, Math.floor(t * 4))]; });
+}
+if (document.body.classList.contains("c")) {
+  const c = document.querySelector("canvas"), o = document.querySelector("output"), i = await img("bugatti-chiron-ss-300");
+  loop(() => { const [x, W, H] = fit(c), t = prog(), v = t * t * (3 - 2 * t), w = Math.min(W * .9, H * 1.35), h = (w * i.height) / i.width, X = W * .5 - w / 2 - v * W * .06, Y = H * .42 - h / 2, cut = 1 - v * .62; x.drawImage(i, 0, 0, i.width * cut, i.height, X, Y, w * cut, h); if (v > .01) for (let b = 0; b < 26; b++) { const s = i.width * Math.min(.995, cut + (b / 26) * .05 * v); x.globalAlpha = .16; x.drawImage(i, s, 0, 2, i.height, X + w * cut - 1, Y, W * (1.2 - b * .012), h); } x.globalAlpha = 1; o.textContent = Math.round(v * 490); });
+}
